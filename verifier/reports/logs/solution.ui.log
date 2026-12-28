@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests
+ok 1 - UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests
+  ---
+  duration_ms: 2765.5549
+  type: 'test'
+  ...
+# Subtest: UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower
+ok 2 - UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower
+  ---
+  duration_ms: 2058.8886
+  type: 'test'
+  ...
+# Subtest: UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)
+ok 3 - UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)
+  ---
+  duration_ms: 1142.4283
+  type: 'test'
+  ...
+# Subtest: UI basket reserve, credit/points/ledger and reopening: flow across day change
+ok 4 - UI basket reserve, credit/points/ledger and reopening: flow across day change
+  ---
+  duration_ms: 2784.3602
+  type: 'test'
+  ...
+# Subtest: UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today
+ok 5 - UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today
+  ---
+  duration_ms: 1371.6478
+  type: 'test'
+  ...
+# Subtest: UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring
+ok 6 - UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring
+  ---
+  duration_ms: 1665.4907
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13009.8214

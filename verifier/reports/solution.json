@@ -1,0 +1,125 @@
+{
+  "schema": "lanternyard-19739-verifier-report/1",
+  "order": "19739",
+  "name": "solution",
+  "startedAt": "2026-12-28T10:32:24Z",
+  "finishedAt": "2026-12-28T10:32:40Z",
+  "verifier": "verifier/verify.py",
+  "candidate": "solution/workspace",
+  "node": {
+    "executable": "C:\\Program Files\\nodejs\\node.EXE",
+    "version": "v22.22.1",
+    "error": null
+  },
+  "python": "3.7.7",
+  "platform": "Windows-10-10.0.19041-SP0",
+  "playwright": {
+    "playwrightCore": "D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core",
+    "version": "1.58.2",
+    "source": "found"
+  },
+  "rendersDir": "verifier/reports/renders/solution",
+  "verdict": "PASS",
+  "pass": true,
+  "groups": {
+    "legacy": {
+      "group": "legacy",
+      "display": "node --test test/legacy_baseline.test.js  (cwd=candidate workspace)",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSec": 0.31,
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 233.3555
+      },
+      "pass": true,
+      "reason": "",
+      "log": "verifier/reports/logs/solution.legacy.log",
+      "notOk": [],
+      "failures": []
+    },
+    "contract": {
+      "group": "contract",
+      "display": "LANTERNYARD_WS=<candidate> node --test verifier/tests/contract.test.cjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSec": 0.79,
+      "counts": {
+        "tests": 24,
+        "pass": 24,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 719.6767
+      },
+      "pass": true,
+      "reason": "",
+      "log": "verifier/reports/logs/solution.contract.log",
+      "notOk": [],
+      "failures": []
+    },
+    "ui": {
+      "group": "ui",
+      "display": "LANTERNYARD_WS=<candidate> LANTERNYARD_RENDERS=<renders> node --test verifier/tests/ui.chromium.test.cjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSec": 13.09,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 13009.8214
+      },
+      "pass": true,
+      "reason": "",
+      "log": "verifier/reports/logs/solution.ui.log",
+      "notOk": [],
+      "failures": []
+    }
+  },
+  "integrity": {
+    "frozenFiles": [
+      {
+        "path": "test/legacy_baseline.test.js",
+        "exists": true,
+        "sha256": "7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac",
+        "expected": "7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac",
+        "ok": true
+      },
+      {
+        "path": "src/data/seed-v1.json",
+        "exists": true,
+        "sha256": "4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f",
+        "expected": "4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "reasons": [],
+  "browser": {
+    "ok": true,
+    "meta": {
+      "engine": "Chromium via playwright-core",
+      "browserVersion": "151.0.7922.34",
+      "executablePath": "C:\\Users\\ZhangXu\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
+      "playwrightCore": "D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core",
+      "headless": true
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+    "log": "verifier/reports/logs/solution.chromium-probe.log",
+    "exitCode": 0
+  },
+  "summaryLine": "contract 24/24 | ui 6/6 | legacy baseline 13/13 | frozen files unchanged | verdict PASS",
+  "log": "verifier/reports/logs/solution.log",
+  "reportPath": "verifier/reports/solution.json"
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "lanternyard-19739-verifier-report/1",
+  "order": "19739",
+  "name": "negative_legacy_reprice",
+  "startedAt": "2026-12-28T10:30:18Z",
+  "finishedAt": "2026-12-28T10:30:34Z",
+  "verifier": "verifier/verify.py",
+  "candidate": "variants/negative_legacy_reprice/workspace",
+  "node": {
+    "executable": "C:\\Program Files\\nodejs\\node.EXE",
+    "version": "v22.22.1",
+    "error": null
+  },
+  "python": "3.7.7",
+  "platform": "Windows-10-10.0.19041-SP0",
+  "playwright": {
+    "playwrightCore": "D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core",
+    "version": "1.58.2",
+    "source": "found"
+  },
+  "rendersDir": "verifier/reports/renders/negative_legacy_reprice",
+  "verdict": "FAIL",
+  "pass": false,
+  "groups": {
+    "legacy": {
+      "group": "legacy",
+      "display": "node --test test/legacy_baseline.test.js  (cwd=candidate workspace)",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationSec": 0.55,
+      "counts": {
+        "tests": 13,
+        "pass": 10,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 458.8982
+      },
+      "pass": false,
+      "reason": "legacy baseline not all-passing (exit=1, 10 passed of 13)",
+      "log": "verifier/reports/logs/negative_legacy_reprice.legacy.log",
+      "notOk": [
+        "not ok 5 - v1.4 quote: daily rate x nights, loyalty on rental, flat care, one deposit",
+        "not ok 8 - create loan: reserved, id sequence, conflict and verification guards",
+        "not ok 13 - quote preview is pure and create rejects a tampered quote mismatch"
+      ],
+      "failures": [
+        {
+          "test": "not ok 5 - v1.4 quote: daily rate x nights, loyalty on rental, flat care, one deposit",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 8 - create loan: reserved, id sequence, conflict and verification guards",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 13 - quote preview is pure and create rejects a tampered quote mismatch",
+          "detail": "error: |- | name: 'AssertionError'"
+        }
+      ]
+    },
+    "contract": {
+      "group": "contract",
+      "display": "LANTERNYARD_WS=<candidate> node --test verifier/tests/contract.test.cjs",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationSec": 0.73,
+      "counts": {
+        "tests": 24,
+        "pass": 23,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 588.6593
+      },
+      "pass": false,
+      "reason": "node --test exited 1 (23 passed, 1 failed of 24)",
+      "log": "verifier/reports/logs/negative_legacy_reprice.contract.log",
+      "notOk": [
+        "not ok 10 - NEW pricing: pure v1.4 request keeps frozen behavior with new TL-06 deposit and flat care"
+      ],
+      "failures": [
+        {
+          "test": "not ok 10 - NEW pricing: pure v1.4 request keeps frozen behavior with new TL-06 deposit and flat care",
+          "detail": "error: |- | name: 'AssertionError'"
+        }
+      ]
+    },
+    "ui": {
+      "group": "ui",
+      "display": "LANTERNYARD_WS=<candidate> LANTERNYARD_RENDERS=<renders> node --test verifier/tests/ui.chromium.test.cjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSec": 12.36,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 12272.8535
+      },
+      "pass": true,
+      "reason": "",
+      "log": "verifier/reports/logs/negative_legacy_reprice.ui.log",
+      "notOk": [],
+      "failures": []
+    }
+  },
+  "integrity": {
+    "frozenFiles": [
+      {
+        "path": "test/legacy_baseline.test.js",
+        "exists": true,
+        "sha256": "7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac",
+        "expected": "7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac",
+        "ok": true
+      },
+      {
+        "path": "src/data/seed-v1.json",
+        "exists": true,
+        "sha256": "4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f",
+        "expected": "4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "reasons": [
+    "legacy: legacy baseline not all-passing (exit=1, 10 passed of 13)",
+    "contract: node --test exited 1 (23 passed, 1 failed of 24)"
+  ],
+  "browser": {
+    "ok": true,
+    "meta": {
+      "engine": "Chromium via playwright-core",
+      "browserVersion": "151.0.7922.34",
+      "executablePath": "C:\\Users\\ZhangXu\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
+      "playwrightCore": "D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core",
+      "headless": true
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+    "log": "verifier/reports/logs/negative_legacy_reprice.chromium-probe.log",
+    "exitCode": 0
+  },
+  "summaryLine": "contract 23/24 | ui 6/6 | legacy baseline 10/13 | frozen files unchanged | verdict FAIL",
+  "log": "verifier/reports/logs/negative_legacy_reprice.log",
+  "reportPath": "verifier/reports/negative_legacy_reprice.json"
+}

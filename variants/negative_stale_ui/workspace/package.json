@@ -1,0 +1,16 @@
+{
+  "name": "lanternyard-registry",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lanternyard Tool Library — offline desktop counter for a community tool-lending library (fictional training project).",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:baseline": "node --test test/legacy_baseline.test.js",
+    "verifier": "node ../verifier/verify.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

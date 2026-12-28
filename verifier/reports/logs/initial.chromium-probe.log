@@ -1,0 +1,2 @@
+META={"engine":"Chromium via playwright-core","browserVersion":"151.0.7922.34","executablePath":"C:\\Users\\ZhangXu\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe","playwrightCore":"D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core","headless":true}
+UA=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36

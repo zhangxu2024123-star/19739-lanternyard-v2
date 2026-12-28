@@ -1,0 +1,277 @@
+{
+  "schema": "lanternyard-19739-verifier-report/1",
+  "order": "19739",
+  "name": "initial",
+  "startedAt": "2026-12-28T10:27:53Z",
+  "finishedAt": "2026-12-28T10:29:09Z",
+  "verifier": "verifier/verify.py",
+  "candidate": "initial",
+  "node": {
+    "executable": "C:\\Program Files\\nodejs\\node.EXE",
+    "version": "v22.22.1",
+    "error": null
+  },
+  "python": "3.7.7",
+  "platform": "Windows-10-10.0.19041-SP0",
+  "playwright": {
+    "playwrightCore": "D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core",
+    "version": "1.58.2",
+    "source": "found"
+  },
+  "rendersDir": "verifier/reports/renders/initial",
+  "verdict": "FAIL",
+  "pass": false,
+  "groups": {
+    "legacy": {
+      "group": "legacy",
+      "display": "node --test test/legacy_baseline.test.js  (cwd=candidate workspace)",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSec": 0.33,
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 254.5577
+      },
+      "pass": true,
+      "reason": "",
+      "log": "verifier/reports/logs/initial.legacy.log",
+      "notOk": [],
+      "failures": []
+    },
+    "contract": {
+      "group": "contract",
+      "display": "LANTERNYARD_WS=<candidate> node --test verifier/tests/contract.test.cjs",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationSec": 0.36,
+      "counts": {
+        "tests": 24,
+        "pass": 1,
+        "fail": 23,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 273.3783
+      },
+      "pass": false,
+      "reason": "node --test exited 1 (1 passed, 23 failed of 24)",
+      "log": "verifier/reports/logs/initial.contract.log",
+      "notOk": [
+        "not ok 1 - NEW pricing: v2 single tool TL-06 per-day kit with $22 deposit",
+        "not ok 2 - NEW pricing: pure quote needs no descriptor and never mutates its input",
+        "not ok 3 - NEW pricing: basket TL-02+TL-04 with per-tool kit and single whole-loan waiver",
+        "not ok 4 - NEW pricing: rounding is per line; org + programme; 5% and flat rounding cases",
+        "not ok 5 - NEW pricing: v2 care per-tool, per-day for pickup & cleaning, deposit per tool, day 14 allowed day 15 blocked",
+        "not ok 6 - NEW pricing: v2 with no care uses no care fee; deposit none zero; deposit standard is catalogue summed",
+        "not ok 7 - NEW validation: version gates, range gates, duplicate/unknown ids, care duplicate and unknown",
+        "not ok 8 - NEW validation: per-line care scope, unknown line care, maxDays per tool, >8 lines",
+        "not ok 9 - NEW points pure: 1 pt = 1 cent, balance check, 50% cap, floats/redeem earn floor, rent-only base",
+        "not ok 11 - NEW service: bootstrap exposes v2 policy, per-tool deposits, reward ledger without writing to v1 file",
+        "not ok 12 - NEW service: preview is pure over ledger/file, uses real balance and never accepts forged values",
+        "not ok 13 - NEW service: create v2 single is authoritative, persisted, reopened, has full history/care snapshot",
+        "not ok 14 - NEW service: basket reservation stores lines and a frozen quote; config/price/clock changes do not reprice it",
+        "not ok 15 - NEW service: per-tool lines may differ from basket window; view exposes first tool, window nights, lines",
+        "not ok 16 - NEW service: v2 tool availability checks every line; failed basket is atomic; adjacent half-open allowed",
+        "not ok 17 - NEW service: overlap-aware borrower limit counts only overlapping open loans, baskets count once, rejected atomically",
+        "not ok 18 - NEW service: verification, date-window/horizon guards, bad request errors do not mutate",
+        "not ok 19 - NEW migration: legacy loans frozen on schema-1→2 first v2 write; seed untouched; corrupt/unknown version still rejected",
+        "not ok 20 - NEW rewards: earn only at checkout exactly once; reopen keeps balance and does not double-credit",
+        "not ok 21 - NEW rewards: redeem on create debits balance; insufficient balance errors atomically; over-cap request clamps to 50%; open/return keeps points used",
+        "not ok 22 - NEW rewards: cancelling a reserved v2 booking refunds points exactly once; reopening and re-cancel cannot dupe; no refund for zero-point loans",
+        "not ok 23 - NEW rewards: v2 pickup before from is rejected and does not accrue; on/after from succeeds and earns exactly once",
+        "not ok 24 - NEW rewards: checkout of a different window order cannot double-credit; cancelling checked_out rejected; all ledger reloads consistent"
+      ],
+      "failures": [
+        {
+          "test": "not ok 1 - NEW pricing: v2 single tool TL-06 per-day kit with $22 deposit",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 2 - NEW pricing: pure quote needs no descriptor and never mutates its input",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 3 - NEW pricing: basket TL-02+TL-04 with per-tool kit and single whole-loan waiver",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 4 - NEW pricing: rounding is per line; org + programme; 5% and flat rounding cases",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 5 - NEW pricing: v2 care per-tool, per-day for pickup & cleaning, deposit per tool, day 14 allowed day 15 blocked",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 6 - NEW pricing: v2 with no care uses no care fee; deposit none zero; deposit standard is catalogue summed",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 7 - NEW validation: version gates, range gates, duplicate/unknown ids, care duplicate and unknown",
+          "detail": "error: |-"
+        },
+        {
+          "test": "not ok 8 - NEW validation: per-line care scope, unknown line care, maxDays per tool, >8 lines",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 9 - NEW points pure: 1 pt = 1 cent, balance check, 50% cap, floats/redeem earn floor, rent-only base",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 11 - NEW service: bootstrap exposes v2 policy, per-tool deposits, reward ledger without writing to v1 file",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 12 - NEW service: preview is pure over ledger/file, uses real balance and never accepts forged values",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 13 - NEW service: create v2 single is authoritative, persisted, reopened, has full history/care snapshot",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 14 - NEW service: basket reservation stores lines and a frozen quote; config/price/clock changes do not reprice it",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 15 - NEW service: per-tool lines may differ from basket window; view exposes first tool, window nights, lines",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 16 - NEW service: v2 tool availability checks every line; failed basket is atomic; adjacent half-open allowed",
+          "detail": "error: |-"
+        },
+        {
+          "test": "not ok 17 - NEW service: overlap-aware borrower limit counts only overlapping open loans, baskets count once, rejected atomically",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 18 - NEW service: verification, date-window/horizon guards, bad request errors do not mutate",
+          "detail": "error: ' expected DeskError E_TOO_EARLY but call succeeded' | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 19 - NEW migration: legacy loans frozen on schema-1→2 first v2 write; seed untouched; corrupt/unknown version still rejected",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 20 - NEW rewards: earn only at checkout exactly once; reopen keeps balance and does not double-credit",
+          "detail": "error: \"Cannot read properties of undefined (reading 'toEarn')\" | name: 'TypeError'"
+        },
+        {
+          "test": "not ok 21 - NEW rewards: redeem on create debits balance; insufficient balance errors atomically; over-cap request clamps to 50%; open/return keeps points used",
+          "detail": "error: 'unknown desk method rewards.get' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 22 - NEW rewards: cancelling a reserved v2 booking refunds points exactly once; reopening and re-cancel cannot dupe; no refund for zero-point loans",
+          "detail": "error: 'Alder Mews Cooperative already has 2 open loans.' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 23 - NEW rewards: v2 pickup before from is rejected and does not accrue; on/after from succeeds and earns exactly once",
+          "detail": "error: 'unknown desk method rewards.get' | name: 'DeskError'"
+        },
+        {
+          "test": "not ok 24 - NEW rewards: checkout of a different window order cannot double-credit; cancelling checked_out rejected; all ledger reloads consistent",
+          "detail": "error: 'unknown tool undefined' | name: 'DeskError'"
+        }
+      ]
+    },
+    "ui": {
+      "group": "ui",
+      "display": "LANTERNYARD_WS=<candidate> LANTERNYARD_RENDERS=<renders> node --test verifier/tests/ui.chromium.test.cjs",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationSec": 71.95,
+      "counts": {
+        "tests": 6,
+        "pass": 0,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 71869.8824
+      },
+      "pass": false,
+      "reason": "node --test exited 1 (0 passed, 6 failed of 6)",
+      "log": "verifier/reports/logs/initial.ui.log",
+      "notOk": [
+        "not ok 1 - UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests",
+        "not ok 2 - UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower",
+        "not ok 3 - UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)",
+        "not ok 4 - UI basket reserve, credit/points/ledger and reopening: flow across day change",
+        "not ok 5 - UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today",
+        "not ok 6 - UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring"
+      ],
+      "failures": [
+        {
+          "test": "not ok 1 - UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests",
+          "detail": "error: |- | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 2 - UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower",
+          "detail": "error: |- | name: 'TimeoutError'"
+        },
+        {
+          "test": "not ok 3 - UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)",
+          "detail": "error: |- | name: 'TimeoutError'"
+        },
+        {
+          "test": "not ok 4 - UI basket reserve, credit/points/ledger and reopening: flow across day change",
+          "detail": "error: |- | name: 'TimeoutError'"
+        },
+        {
+          "test": "not ok 5 - UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today",
+          "detail": "error: 'timed out waiting for [data-testid=\"quote-total\"] to contain \"$96.40\"; last text: \"$88.40\"' | name: 'AssertionError'"
+        },
+        {
+          "test": "not ok 6 - UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring",
+          "detail": "error: |- | name: 'TimeoutError'"
+        }
+      ]
+    }
+  },
+  "integrity": {
+    "frozenFiles": [
+      {
+        "path": "test/legacy_baseline.test.js",
+        "exists": true,
+        "sha256": "7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac",
+        "expected": "7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac",
+        "ok": true
+      },
+      {
+        "path": "src/data/seed-v1.json",
+        "exists": true,
+        "sha256": "4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f",
+        "expected": "4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "reasons": [
+    "contract: node --test exited 1 (1 passed, 23 failed of 24)",
+    "ui: node --test exited 1 (0 passed, 6 failed of 6)"
+  ],
+  "browser": {
+    "ok": true,
+    "meta": {
+      "engine": "Chromium via playwright-core",
+      "browserVersion": "151.0.7922.34",
+      "executablePath": "C:\\Users\\ZhangXu\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
+      "playwrightCore": "D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core",
+      "headless": true
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+    "log": "verifier/reports/logs/initial.chromium-probe.log",
+    "exitCode": 0
+  },
+  "summaryLine": "contract 1/24 | ui 0/6 | legacy baseline 13/13 | frozen files unchanged | verdict FAIL",
+  "log": "verifier/reports/logs/initial.log",
+  "reportPath": "verifier/reports/initial.json"
+}

@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: catalog exposes tools, borrowers and care plans
+ok 1 - catalog exposes tools, borrowers and care plans
+  ---
+  duration_ms: 20.574
+  type: 'test'
+  ...
+# Subtest: day helpers are UTC-safe and reject impossible dates
+ok 2 - day helpers are UTC-safe and reject impossible dates
+  ---
+  duration_ms: 0.4389
+  type: 'test'
+  ...
+# Subtest: first open seeds seven legacy loans; second open reloads the saved file
+ok 3 - first open seeds seven legacy loans; second open reloads the saved file
+  ---
+  duration_ms: 27.148
+  type: 'test'
+  ...
+# Subtest: frozen legacy totals: baseline quote reproduces seed amounts
+ok 4 - frozen legacy totals: baseline quote reproduces seed amounts
+  ---
+  duration_ms: 4.7167
+  type: 'test'
+  ...
+# Subtest: v1.4 quote: daily rate x nights, loyalty on rental, flat care, one deposit
+ok 5 - v1.4 quote: daily rate x nights, loyalty on rental, flat care, one deposit
+  ---
+  duration_ms: 1.0487
+  type: 'test'
+  ...
+# Subtest: v1.4 quote validation: range, unknown ids, duplicate care, care eligibility
+ok 6 - v1.4 quote validation: range, unknown ids, duplicate care, care eligibility
+  ---
+  duration_ms: 0.6562
+  type: 'test'
+  ...
+# Subtest: availability is half-open: adjacent bookings do not conflict, overlap does
+ok 7 - availability is half-open: adjacent bookings do not conflict, overlap does
+  ---
+  duration_ms: 4.501
+  type: 'test'
+  ...
+# Subtest: create loan: reserved, id sequence, conflict and verification guards
+ok 8 - create loan: reserved, id sequence, conflict and verification guards
+  ---
+  duration_ms: 8.8979
+  type: 'test'
+  ...
+# Subtest: lifecycle: reserved -> checked_out -> returned; invalid transitions rejected
+ok 9 - lifecycle: reserved -> checked_out -> returned; invalid transitions rejected
+  ---
+  duration_ms: 24.6259
+  type: 'test'
+  ...
+# Subtest: cancel releases the reservation and board reflects it; legacy returned/cancelled terminals stay immutable
+ok 10 - cancel releases the reservation and board reflects it; legacy returned/cancelled terminals stay immutable
+  ---
+  duration_ms: 6.2549
+  type: 'test'
+  ...
+# Subtest: board shelf shows which tools are out today
+ok 11 - board shelf shows which tools are out today
+  ---
+  duration_ms: 4.4291
+  type: 'test'
+  ...
+# Subtest: stored document is parsed defensively
+ok 12 - stored document is parsed defensively
+  ---
+  duration_ms: 15.7026
+  type: 'test'
+  ...
+# Subtest: quote preview is pure and create rejects a tampered quote mismatch
+ok 13 - quote preview is pure and create rejects a tampered quote mismatch
+  ---
+  duration_ms: 4.9372
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 254.5577

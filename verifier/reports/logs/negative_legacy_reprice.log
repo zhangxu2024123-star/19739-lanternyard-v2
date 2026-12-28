@@ -1,0 +1,396 @@
+Lanternyard 19739 verification raw log
+name: negative_legacy_reprice
+candidate: C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\variants\negative_legacy_reprice\workspace
+started: 2026-12-28T10:30:18Z
+node: v22.22.1
+
+=== frozen starter files integrity ===
+7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac  test/legacy_baseline.test.js  expected=7bea5e23a2f03e271da6defe3b92cb759a04b8e31c6b1e82cc932a94bb4813ac  ok=True
+4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f  src/data/seed-v1.json  expected=4080a6c3e844986daa81a06b9749eab6ceb43668860522eb079784a7d6e56c7f  ok=True
+
+
+===== legacy : node --test test/legacy_baseline.test.js  (cwd=candidate workspace) =====
+exitCode=1 timedOut=False pass=False
+
+TAP version 13
+# Subtest: catalog exposes tools, borrowers and care plans
+ok 1 - catalog exposes tools, borrowers and care plans
+  ---
+  duration_ms: 11.9185
+  type: 'test'
+  ...
+# Subtest: day helpers are UTC-safe and reject impossible dates
+ok 2 - day helpers are UTC-safe and reject impossible dates
+  ---
+  duration_ms: 0.4516
+  type: 'test'
+  ...
+# Subtest: first open seeds seven legacy loans; second open reloads the saved file
+ok 3 - first open seeds seven legacy loans; second open reloads the saved file
+  ---
+  duration_ms: 13.6546
+  type: 'test'
+  ...
+# Subtest: frozen legacy totals: baseline quote reproduces seed amounts
+ok 4 - frozen legacy totals: baseline quote reproduces seed amounts
+  ---
+  duration_ms: 6.1239
+  type: 'test'
+  ...
+# Subtest: v1.4 quote: daily rate x nights, loyalty on rental, flat care, one deposit
+not ok 5 - v1.4 quote: daily rate x nights, loyalty on rental, flat care, one deposit
+  ---
+  duration_ms: 1.9817
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\variants\\negative_legacy_reprice\\workspace\\test\\legacy_baseline.test.js:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2400 !== 800
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 800
+  actual: 2400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\variants\negative_legacy_reprice\workspace\test\legacy_baseline.test.js:72:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: v1.4 quote validation: range, unknown ids, duplicate care, care eligibility
+ok 6 - v1.4 quote validation: range, unknown ids, duplicate care, care eligibility
+  ---
+  duration_ms: 0.8008
+  type: 'test'
+  ...
+# Subtest: availability is half-open: adjacent bookings do not conflict, overlap does
+ok 7 - availability is half-open: adjacent bookings do not conflict, overlap does
+  ---
+  duration_ms: 5.6026
+  type: 'test'
+  ...
+# Subtest: create loan: reserved, id sequence, conflict and verification guards
+not ok 8 - create loan: reserved, id sequence, conflict and verification guards
+  ---
+  duration_ms: 8.7375
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\variants\\negative_legacy_reprice\\workspace\\test\\legacy_baseline.test.js:113:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    11200 !== 9600
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 9600
+  actual: 11200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\variants\negative_legacy_reprice\workspace\test\legacy_baseline.test.js:121:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: lifecycle: reserved -> checked_out -> returned; invalid transitions rejected
+ok 9 - lifecycle: reserved -> checked_out -> returned; invalid transitions rejected
+  ---
+  duration_ms: 31.2252
+  type: 'test'
+  ...
+# Subtest: cancel releases the reservation and board reflects it; legacy returned/cancelled terminals stay immutable
+ok 10 - cancel releases the reservation and board reflects it; legacy returned/cancelled terminals stay immutable
+  ---
+  duration_ms: 8.144
+  type: 'test'
+  ...
+# Subtest: board shelf shows which tools are out today
+ok 11 - board shelf shows which tools are out today
+  ---
+  duration_ms: 5.051
+  type: 'test'
+  ...
+# Subtest: stored document is parsed defensively
+ok 12 - stored document is parsed defensively
+  ---
+  duration_ms: 35.4113
+  type: 'test'
+  ...
+# Subtest: quote preview is pure and create rejects a tampered quote mismatch
+not ok 13 - quote preview is pure and create rejects a tampered quote mismatch
+  ---
+  duration_ms: 9.3404
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\variants\\negative_legacy_reprice\\workspace\\test\\legacy_baseline.test.js:217:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    11200 !== 9600
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 9600
+  actual: 11200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\variants\negative_legacy_reprice\workspace\test\legacy_baseline.test.js:227:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 10
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 458.8982
+
+
+===== contract : LANTERNYARD_WS=<candidate> node --test verifier/tests/contract.test.cjs =====
+exitCode=1 timedOut=False pass=False
+
+TAP version 13
+# Subtest: NEW pricing: v2 single tool TL-06 per-day kit with $22 deposit
+ok 1 - NEW pricing: v2 single tool TL-06 per-day kit with $22 deposit
+  ---
+  duration_ms: 8.6936
+  type: 'test'
+  ...
+# Subtest: NEW pricing: pure quote needs no descriptor and never mutates its input
+ok 2 - NEW pricing: pure quote needs no descriptor and never mutates its input
+  ---
+  duration_ms: 2.237
+  type: 'test'
+  ...
+# Subtest: NEW pricing: basket TL-02+TL-04 with per-tool kit and single whole-loan waiver
+ok 3 - NEW pricing: basket TL-02+TL-04 with per-tool kit and single whole-loan waiver
+  ---
+  duration_ms: 1
+  type: 'test'
+  ...
+# Subtest: NEW pricing: rounding is per line; org + programme; 5% and flat rounding cases
+ok 4 - NEW pricing: rounding is per line; org + programme; 5% and flat rounding cases
+  ---
+  duration_ms: 1.0237
+  type: 'test'
+  ...
+# Subtest: NEW pricing: v2 care per-tool, per-day for pickup & cleaning, deposit per tool, day 14 allowed day 15 blocked
+ok 5 - NEW pricing: v2 care per-tool, per-day for pickup & cleaning, deposit per tool, day 14 allowed day 15 blocked
+  ---
+  duration_ms: 0.7846
+  type: 'test'
+  ...
+# Subtest: NEW pricing: v2 with no care uses no care fee; deposit none zero; deposit standard is catalogue summed
+ok 6 - NEW pricing: v2 with no care uses no care fee; deposit none zero; deposit standard is catalogue summed
+  ---
+  duration_ms: 0.4479
+  type: 'test'
+  ...
+# Subtest: NEW validation: version gates, range gates, duplicate/unknown ids, care duplicate and unknown
+ok 7 - NEW validation: version gates, range gates, duplicate/unknown ids, care duplicate and unknown
+  ---
+  duration_ms: 1.4021
+  type: 'test'
+  ...
+# Subtest: NEW validation: per-line care scope, unknown line care, maxDays per tool, >8 lines
+ok 8 - NEW validation: per-line care scope, unknown line care, maxDays per tool, >8 lines
+  ---
+  duration_ms: 1.1186
+  type: 'test'
+  ...
+# Subtest: NEW points pure: 1 pt = 1 cent, balance check, 50% cap, floats/redeem earn floor, rent-only base
+ok 9 - NEW points pure: 1 pt = 1 cent, balance check, 50% cap, floats/redeem earn floor, rent-only base
+  ---
+  duration_ms: 2.9284
+  type: 'test'
+  ...
+# Subtest: NEW pricing: pure v1.4 request keeps frozen behavior with new TL-06 deposit and flat care
+not ok 10 - NEW pricing: pure v1.4 request keeps frozen behavior with new TL-06 deposit and flat care
+  ---
+  duration_ms: 3.0892
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\verifier\\tests\\contract.test.cjs:250:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2400 !== 800
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 800
+  actual: 2400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\contract.test.cjs:253:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: NEW service: bootstrap exposes v2 policy, per-tool deposits, reward ledger without writing to v1 file
+ok 11 - NEW service: bootstrap exposes v2 policy, per-tool deposits, reward ledger without writing to v1 file
+  ---
+  duration_ms: 21.6326
+  type: 'test'
+  ...
+# Subtest: NEW service: preview is pure over ledger/file, uses real balance and never accepts forged values
+ok 12 - NEW service: preview is pure over ledger/file, uses real balance and never accepts forged values
+  ---
+  duration_ms: 20.8526
+  type: 'test'
+  ...
+# Subtest: NEW service: create v2 single is authoritative, persisted, reopened, has full history/care snapshot
+ok 13 - NEW service: create v2 single is authoritative, persisted, reopened, has full history/care snapshot
+  ---
+  duration_ms: 23.9373
+  type: 'test'
+  ...
+# Subtest: NEW service: basket reservation stores lines and a frozen quote; config/price/clock changes do not reprice it
+ok 14 - NEW service: basket reservation stores lines and a frozen quote; config/price/clock changes do not reprice it
+  ---
+  duration_ms: 18.1165
+  type: 'test'
+  ...
+# Subtest: NEW service: per-tool lines may differ from basket window; view exposes first tool, window nights, lines
+ok 15 - NEW service: per-tool lines may differ from basket window; view exposes first tool, window nights, lines
+  ---
+  duration_ms: 5.8125
+  type: 'test'
+  ...
+# Subtest: NEW service: v2 tool availability checks every line; failed basket is atomic; adjacent half-open allowed
+ok 16 - NEW service: v2 tool availability checks every line; failed basket is atomic; adjacent half-open allowed
+  ---
+  duration_ms: 34.3083
+  type: 'test'
+  ...
+# Subtest: NEW service: overlap-aware borrower limit counts only overlapping open loans, baskets count once, rejected atomically
+ok 17 - NEW service: overlap-aware borrower limit counts only overlapping open loans, baskets count once, rejected atomically
+  ---
+  duration_ms: 30.1823
+  type: 'test'
+  ...
+# Subtest: NEW service: verification, date-window/horizon guards, bad request errors do not mutate
+ok 18 - NEW service: verification, date-window/horizon guards, bad request errors do not mutate
+  ---
+  duration_ms: 20.2373
+  type: 'test'
+  ...
+# Subtest: NEW migration: legacy loans frozen on schema-1→2 first v2 write; seed untouched; corrupt/unknown version still rejected
+ok 19 - NEW migration: legacy loans frozen on schema-1→2 first v2 write; seed untouched; corrupt/unknown version still rejected
+  ---
+  duration_ms: 27.3185
+  type: 'test'
+  ...
+# Subtest: NEW rewards: earn only at checkout exactly once; reopen keeps balance and does not double-credit
+ok 20 - NEW rewards: earn only at checkout exactly once; reopen keeps balance and does not double-credit
+  ---
+  duration_ms: 19.5026
+  type: 'test'
+  ...
+# Subtest: NEW rewards: redeem on create debits balance; insufficient balance errors atomically; over-cap request clamps to 50%; open/return keeps points used
+ok 21 - NEW rewards: redeem on create debits balance; insufficient balance errors atomically; over-cap request clamps to 50%; open/return keeps points used
+  ---
+  duration_ms: 35.6025
+  type: 'test'
+  ...
+# Subtest: NEW rewards: cancelling a reserved v2 booking refunds points exactly once; reopening and re-cancel cannot dupe; no refund for zero-point loans
+ok 22 - NEW rewards: cancelling a reserved v2 booking refunds points exactly once; reopening and re-cancel cannot dupe; no refund for zero-point loans
+  ---
+  duration_ms: 40.1774
+  type: 'test'
+  ...
+# Subtest: NEW rewards: v2 pickup before from is rejected and does not accrue; on/after from succeeds and earns exactly once
+ok 23 - NEW rewards: v2 pickup before from is rejected and does not accrue; on/after from succeeds and earns exactly once
+  ---
+  duration_ms: 12.7696
+  type: 'test'
+  ...
+# Subtest: NEW rewards: checkout of a different window order cannot double-credit; cancelling checked_out rejected; all ledger reloads consistent
+ok 24 - NEW rewards: checkout of a different window order cannot double-credit; cancelling checked_out rejected; all ledger reloads consistent
+  ---
+  duration_ms: 21.5751
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 23
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 588.6593
+
+
+===== ui : LANTERNYARD_WS=<candidate> LANTERNYARD_RENDERS=<renders> node --test verifier/tests/ui.chromium.test.cjs =====
+exitCode=0 timedOut=False pass=True
+
+TAP version 13
+# Subtest: UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests
+ok 1 - UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests
+  ---
+  duration_ms: 1828.7547
+  type: 'test'
+  ...
+# Subtest: UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower
+ok 2 - UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower
+  ---
+  duration_ms: 2180.163
+  type: 'test'
+  ...
+# Subtest: UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)
+ok 3 - UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)
+  ---
+  duration_ms: 1044.9702
+  type: 'test'
+  ...
+# Subtest: UI basket reserve, credit/points/ledger and reopening: flow across day change
+ok 4 - UI basket reserve, credit/points/ledger and reopening: flow across day change
+  ---
+  duration_ms: 2749.5095
+  type: 'test'
+  ...
+# Subtest: UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today
+ok 5 - UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today
+  ---
+  duration_ms: 1349.4355
+  type: 'test'
+  ...
+# Subtest: UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring
+ok 6 - UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring
+  ---
+  duration_ms: 1686.7012
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12272.8535
+
+
+===== chromium probe =====
+{"ok": true, "meta": {"engine": "Chromium via playwright-core", "browserVersion": "151.0.7922.34", "executablePath": "C:\\Users\\ZhangXu\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe", "playwrightCore": "D:/vueTemp/node/node_global/node_modules/openclaw/node_modules/playwright-core", "headless": true}, "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36", "log": "verifier/reports/logs/negative_legacy_reprice.chromium-probe.log", "exitCode": 0}

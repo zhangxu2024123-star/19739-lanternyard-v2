@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Lanternyard Tool Library · Front Desk</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="lantern" aria-hidden="true"><span></span></div>
+        <div>
+          <p class="eyebrow">Front Desk · Community lending counter</p>
+          <h1>Lanternyard <em>Tool Library</em></h1>
+        </div>
+      </div>
+      <div class="desk-status" aria-label="Counter status">
+        <div class="status-chip">
+          <span class="status-label">Counter day</span>
+          <strong id="desk-date">—</strong>
+        </div>
+        <div class="status-chip">
+          <span class="status-label">Branch</span>
+          <strong id="desk-branch">—</strong>
+        </div>
+        <div class="status-chip offline">
+          <span class="dot" aria-hidden="true"></span>
+          <strong>Offline desktop</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="work-column" aria-labelledby="compose-heading">
+        <div class="panel compose" id="compose-panel">
+          <div class="panel-head">
+            <div>
+              <p class="step">01 · Build a booking</p>
+              <h2 id="compose-heading">Quote &amp; reserve a tool</h2>
+            </div>
+            <span class="pill" id="policy-pill">Care plans billed per day</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Booking type">
+            <button type="button" class="tab active" id="tab-single" role="tab" aria-selected="true" aria-controls="single-fields">Single tool</button>
+            <button type="button" class="tab" id="tab-basket" role="tab" aria-selected="false" aria-controls="basket-fields">Basket · several tools</button>
+            <span class="panel-mode" id="panel-mode">Single-tool booking</span>
+          </div>
+
+          <form id="booking-form" novalidate autocomplete="off">
+            <div class="form-grid">
+              <label class="field field-wide">
+                <span class="field-label">Borrower</span>
+                <select id="memberId" name="memberId" aria-label="Borrower"></select>
+              </label>
+              <div class="member-card" id="member-card" aria-live="polite"></div>
+            </div>
+
+            <div id="single-fields">
+              <div class="form-grid tool-row">
+                <label class="field field-wide">
+                  <span class="field-label">Tool</span>
+                  <select id="toolId" name="toolId" aria-label="Tool"></select>
+                </label>
+                <div class="member-card tool-card" id="tool-card"></div>
+              </div>
+
+              <div class="form-grid dates">
+                <label class="field">
+                  <span class="field-label">Pickup day</span>
+                  <input type="date" id="from" name="from" aria-label="Pickup day" required>
+                </label>
+                <label class="field">
+                  <span class="field-label">Return day</span>
+                  <input type="date" id="to" name="to" aria-label="Return day" required>
+                </label>
+                <div class="range-hint" id="range-hint" aria-live="polite"></div>
+              </div>
+              <div class="options-row deposit-row">
+                <div class="segment" role="radiogroup" aria-label="Deposit">
+                  <span class="field-label">Deposit</span>
+                  <label><input type="radio" name="deposit" value="standard" checked><span id="standard-deposit-label">Standard · $50.00</span></label>
+                  <label><input type="radio" name="deposit" value="none"><span>Waived / none</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div id="basket-fields" hidden>
+              <div class="form-grid basket-tools">
+                <label class="field">
+                  <span class="field-label">Tool A</span>
+                  <select id="basket-tool" aria-label="First tool in basket"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Tool B <small class="legend-note">optional</small></span>
+                  <select id="basket-tool-2" aria-label="Second tool in basket"></select>
+                </label>
+              </div>
+              <div class="form-grid dates">
+                <label class="field">
+                  <span class="field-label">Pickup day</span>
+                  <input type="date" id="bfrom" aria-label="Basket pickup day" required>
+                </label>
+                <label class="field">
+                  <span class="field-label">Return day</span>
+                  <input type="date" id="bto" aria-label="Basket return day" required>
+                </label>
+                <div class="range-hint" id="basket-range-note"><span>Both tools share these dates.</span></div>
+              </div>
+            </div>
+
+            <fieldset class="care-set">
+              <legend>Care plans <span class="legend-note">Per-tool plans are charged on every tool; the late-return waiver covers the whole loan.</span></legend>
+              <div class="care-grid" id="care-list"></div>
+            </fieldset>
+
+            <div class="options-row">
+              <label class="field points-field">
+                <span class="field-label">Use reward points <small class="legend-note">1 pt = $0.01 · cap 50% of rental</small></span>
+                <input type="number" id="pointsToRedeem" name="pointsToRedeem" min="0" step="1" value="0" inputmode="numeric" aria-label="Reward points to redeem">
+              </label>
+              <label class="check-line community">
+                <input type="checkbox" id="communityProgram" name="communityProgram">
+                <span><strong>Community programme</strong><small>Extra 5% off the rental subtotal</small></span>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="btn-reserve"><span>Review &amp; reserve</span><span class="arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="btn btn-ghost" id="btn-preview">Refresh price</button>
+              <span class="action-note">Dates use whole calendar days; the return day is not charged.</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="notice" id="notice" role="alert" hidden></div>
+
+        <div class="panel quote-panel" id="quote-panel">
+          <div class="panel-head">
+            <div>
+              <p class="step">02 · Quote preview</p>
+              <h2 id="quote-heading">Your price breakdown</h2>
+            </div>
+            <span class="pill pill-soft" id="quote-status" aria-live="polite">Draft · not reserved</span>
+          </div>
+          <div class="quote-body" id="quote-body" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <div class="panel shelf-panel">
+          <div class="panel-head">
+            <div>
+              <p class="step">Live shelf</p>
+              <h2>Out today</h2>
+            </div>
+            <span class="pill pill-soft" id="shelf-date">—</span>
+          </div>
+          <div class="shelf-grid" id="shelf-list"></div>
+        </div>
+
+        <div class="panel ledger-panel">
+          <div class="panel-head">
+            <div>
+              <p class="step">03 · Counter ledger</p>
+              <h2>Loans at a glance</h2>
+            </div>
+            <span class="pill pill-soft" id="loan-count">0 loans</span>
+          </div>
+          <div class="counts" id="board-counts" aria-label="Loan counts"></div>
+          <div class="ledger" id="loan-ledger" aria-live="polite"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="colophon">
+      <span>Lanternyard Tool Library · branch 02-Wharf Lane</span>
+      <span>All amounts in USD · quotes stored in whole cents · local ledger only</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "desk": "lanternyard",
+  "branch": "02-Wharf Lane",
+  "today": "2026-03-02",
+  "savedAt": "2026-03-02T08:00:00.000Z",
+  "loans": [
+    {
+      "schema": 1,
+      "id": "LY-1000",
+      "state": "checked_out",
+      "memberId": "BR-01",
+      "toolId": "TL-01",
+      "from": "2026-03-02",
+      "to": "2026-03-07",
+      "nights": 5,
+      "careIds": [
+        "kit"
+      ],
+      "deposit": "standard",
+      "communityProgram": false,
+      "rateCents": 1200,
+      "quotedTotalCents": 11500,
+      "pricing": {
+        "schema": 1,
+        "memberId": "BR-01",
+        "toolId": "TL-01",
+        "from": "2026-03-02",
+        "to": "2026-03-07",
+        "nights": 5,
+        "rateCents": 1200,
+        "rentalCents": 6000,
+        "discountPercent": 5,
+        "discountCents": 300,
+        "careCents": 800,
+        "depositCents": 5000,
+        "totalCents": 11500,
+        "lines": [
+          {
+            "kind": "care",
+            "careId": "kit",
+            "label": "Safety kit bundle",
+            "days": 1,
+            "feeCents": 800,
+            "amountCents": 800
+          }
+        ]
+      },
+      "createdAtDay": "2026-02-27",
+      "history": [
+        {
+          "at": "2026-02-27",
+          "from": "new",
+          "to": "reserved"
+        },
+        {
+          "at": "2026-03-02",
+          "from": "reserved",
+          "to": "checked_out"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "LY-1001",
+      "state": "returned",
+      "memberId": "BR-02",
+      "toolId": "TL-03",
+      "from": "2026-02-24",
+      "to": "2026-02-27",
+      "nights": 3,
+      "careIds": [
+        "cleaning"
+      ],
+      "deposit": "standard",
+      "communityProgram": false,
+      "rateCents": 1600,
+      "quotedTotalCents": 10700,
+      "pricing": {
+        "schema": 1,
+        "memberId": "BR-02",
+        "toolId": "TL-03",
+        "from": "2026-02-24",
+        "to": "2026-02-27",
+        "nights": 3,
+        "rateCents": 1600,
+        "rentalCents": 4800,
+        "discountPercent": 0,
+        "discountCents": 0,
+        "careCents": 900,
+        "depositCents": 5000,
+        "totalCents": 10700,
+        "lines": [
+          {
+            "kind": "care",
+            "careId": "cleaning",
+            "label": "Heavy cleaning after use",
+            "days": 1,
+            "feeCents": 900,
+            "amountCents": 900
+          }
+        ]
+      },
+      "createdAtDay": "2026-02-20",
+      "history": [
+        {
+          "at": "2026-02-20",
+          "from": "new",
+          "to": "reserved"
+        },
+        {
+          "at": "2026-02-24",
+          "from": "reserved",
+          "to": "checked_out"
+        },
+        {
+          "at": "2026-02-27",
+          "from": "checked_out",
+          "to": "returned"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "LY-1002",
+      "state": "reserved",
+      "memberId": "BR-03",
+      "toolId": "TL-02",
+      "from": "2026-03-05",
+      "to": "2026-03-08",
+      "nights": 3,
+      "careIds": [
+        "kit",
+        "latewaiver"
+      ],
+      "deposit": "standard",
+      "communityProgram": false,
+      "rateCents": 900,
+      "quotedTotalCents": 9200,
+      "pricing": {
+        "schema": 1,
+        "memberId": "BR-03",
+        "toolId": "TL-02",
+        "from": "2026-03-05",
+        "to": "2026-03-08",
+        "nights": 3,
+        "rateCents": 900,
+        "rentalCents": 2700,
+        "discountPercent": 0,
+        "discountCents": 0,
+        "careCents": 1500,
+        "depositCents": 5000,
+        "totalCents": 9200,
+        "lines": [
+          {
+            "kind": "care",
+            "careId": "kit",
+            "label": "Safety kit bundle",
+            "days": 1,
+            "feeCents": 800,
+            "amountCents": 800
+          },
+          {
+            "kind": "care",
+            "careId": "latewaiver",
+            "label": "Late-return waiver",
+            "days": 1,
+            "feeCents": 700,
+            "amountCents": 700
+          }
+        ]
+      },
+      "createdAtDay": "2026-03-01",
+      "history": [
+        {
+          "at": "2026-03-01",
+          "from": "new",
+          "to": "reserved"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "LY-1003",
+      "state": "reserved",
+      "memberId": "BR-04",
+      "toolId": "TL-07",
+      "from": "2026-03-09",
+      "to": "2026-03-12",
+      "nights": 3,
+      "careIds": [
+        "kit"
+      ],
+      "deposit": "standard",
+      "communityProgram": false,
+      "rateCents": 2600,
+      "quotedTotalCents": 13210,
+      "pricing": {
+        "schema": 1,
+        "memberId": "BR-04",
+        "toolId": "TL-07",
+        "from": "2026-03-09",
+        "to": "2026-03-12",
+        "nights": 3,
+        "rateCents": 2600,
+        "rentalCents": 7800,
+        "discountPercent": 5,
+        "discountCents": 390,
+        "careCents": 800,
+        "depositCents": 5000,
+        "totalCents": 13210,
+        "lines": [
+          {
+            "kind": "care",
+            "careId": "kit",
+            "label": "Safety kit bundle",
+            "days": 1,
+            "feeCents": 800,
+            "amountCents": 800
+          }
+        ]
+      },
+      "createdAtDay": "2026-03-01",
+      "history": [
+        {
+          "at": "2026-03-01",
+          "from": "new",
+          "to": "reserved"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "LY-1004",
+      "state": "reserved",
+      "memberId": "BR-05",
+      "toolId": "TL-04",
+      "from": "2026-03-04",
+      "to": "2026-03-06",
+      "nights": 2,
+      "careIds": [],
+      "deposit": "standard",
+      "communityProgram": false,
+      "rateCents": 1900,
+      "quotedTotalCents": 8800,
+      "pricing": {
+        "schema": 1,
+        "memberId": "BR-05",
+        "toolId": "TL-04",
+        "from": "2026-03-04",
+        "to": "2026-03-06",
+        "nights": 2,
+        "rateCents": 1900,
+        "rentalCents": 3800,
+        "discountPercent": 0,
+        "discountCents": 0,
+        "careCents": 0,
+        "depositCents": 5000,
+        "totalCents": 8800,
+        "lines": []
+      },
+      "createdAtDay": "2026-03-02",
+      "history": [
+        {
+          "at": "2026-03-02",
+          "from": "new",
+          "to": "reserved"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "LY-1005",
+      "state": "reserved",
+      "memberId": "BR-01",
+      "toolId": "TL-05",
+      "from": "2026-03-06",
+      "to": "2026-03-09",
+      "nights": 3,
+      "careIds": [
+        "pickup"
+      ],
+      "deposit": "none",
+      "communityProgram": true,
+      "rateCents": 1500,
+      "quotedTotalCents": 4650,
+      "pricing": {
+        "schema": 1,
+        "memberId": "BR-01",
+        "toolId": "TL-05",
+        "from": "2026-03-06",
+        "to": "2026-03-09",
+        "nights": 3,
+        "rateCents": 1500,
+        "rentalCents": 4500,
+        "discountPercent": 10,
+        "discountCents": 450,
+        "careCents": 600,
+        "depositCents": 0,
+        "totalCents": 4650,
+        "lines": [
+          {
+            "kind": "care",
+            "careId": "pickup",
+            "label": "Pickup and return cart",
+            "days": 1,
+            "feeCents": 600,
+            "amountCents": 600
+          }
+        ]
+      },
+      "createdAtDay": "2026-03-02",
+      "history": [
+        {
+          "at": "2026-03-02",
+          "from": "new",
+          "to": "reserved"
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "LY-1006",
+      "state": "reserved",
+      "memberId": "BR-02",
+      "toolId": "TL-01",
+      "from": "2026-03-10",
+      "to": "2026-03-12",
+      "nights": 2,
+      "careIds": [],
+      "deposit": "standard",
+      "communityProgram": false,
+      "rateCents": 1200,
+      "quotedTotalCents": 7400,
+      "pricing": {
+        "schema": 1,
+        "memberId": "BR-02",
+        "toolId": "TL-01",
+        "from": "2026-03-10",
+        "to": "2026-03-12",
+        "nights": 2,
+        "rateCents": 1200,
+        "rentalCents": 2400,
+        "discountPercent": 0,
+        "discountCents": 0,
+        "careCents": 0,
+        "depositCents": 5000,
+        "totalCents": 7400,
+        "lines": []
+      },
+      "createdAtDay": "2026-03-02",
+      "history": [
+        {
+          "at": "2026-03-02",
+          "from": "new",
+          "to": "reserved"
+        }
+      ]
+    }
+  ]
+}

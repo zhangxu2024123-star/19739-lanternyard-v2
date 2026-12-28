@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: NEW pricing: v2 single tool TL-06 per-day kit with $22 deposit
+ok 1 - NEW pricing: v2 single tool TL-06 per-day kit with $22 deposit
+  ---
+  duration_ms: 4.7065
+  type: 'test'
+  ...
+# Subtest: NEW pricing: pure quote needs no descriptor and never mutates its input
+ok 2 - NEW pricing: pure quote needs no descriptor and never mutates its input
+  ---
+  duration_ms: 1.5552
+  type: 'test'
+  ...
+# Subtest: NEW pricing: basket TL-02+TL-04 with per-tool kit and single whole-loan waiver
+ok 3 - NEW pricing: basket TL-02+TL-04 with per-tool kit and single whole-loan waiver
+  ---
+  duration_ms: 0.74
+  type: 'test'
+  ...
+# Subtest: NEW pricing: rounding is per line; org + programme; 5% and flat rounding cases
+ok 4 - NEW pricing: rounding is per line; org + programme; 5% and flat rounding cases
+  ---
+  duration_ms: 0.7548
+  type: 'test'
+  ...
+# Subtest: NEW pricing: v2 care per-tool, per-day for pickup & cleaning, deposit per tool, day 14 allowed day 15 blocked
+ok 5 - NEW pricing: v2 care per-tool, per-day for pickup & cleaning, deposit per tool, day 14 allowed day 15 blocked
+  ---
+  duration_ms: 0.6242
+  type: 'test'
+  ...
+# Subtest: NEW pricing: v2 with no care uses no care fee; deposit none zero; deposit standard is catalogue summed
+ok 6 - NEW pricing: v2 with no care uses no care fee; deposit none zero; deposit standard is catalogue summed
+  ---
+  duration_ms: 0.3131
+  type: 'test'
+  ...
+# Subtest: NEW validation: version gates, range gates, duplicate/unknown ids, care duplicate and unknown
+ok 7 - NEW validation: version gates, range gates, duplicate/unknown ids, care duplicate and unknown
+  ---
+  duration_ms: 1.0658
+  type: 'test'
+  ...
+# Subtest: NEW validation: per-line care scope, unknown line care, maxDays per tool, >8 lines
+ok 8 - NEW validation: per-line care scope, unknown line care, maxDays per tool, >8 lines
+  ---
+  duration_ms: 0.8056
+  type: 'test'
+  ...
+# Subtest: NEW points pure: 1 pt = 1 cent, balance check, 50% cap, floats/redeem earn floor, rent-only base
+ok 9 - NEW points pure: 1 pt = 1 cent, balance check, 50% cap, floats/redeem earn floor, rent-only base
+  ---
+  duration_ms: 2.5592
+  type: 'test'
+  ...
+# Subtest: NEW pricing: pure v1.4 request keeps frozen behavior with new TL-06 deposit and flat care
+ok 10 - NEW pricing: pure v1.4 request keeps frozen behavior with new TL-06 deposit and flat care
+  ---
+  duration_ms: 1.57
+  type: 'test'
+  ...
+# Subtest: NEW service: bootstrap exposes v2 policy, per-tool deposits, reward ledger without writing to v1 file
+ok 11 - NEW service: bootstrap exposes v2 policy, per-tool deposits, reward ledger without writing to v1 file
+  ---
+  duration_ms: 13.9835
+  type: 'test'
+  ...
+# Subtest: NEW service: preview is pure over ledger/file, uses real balance and never accepts forged values
+ok 12 - NEW service: preview is pure over ledger/file, uses real balance and never accepts forged values
+  ---
+  duration_ms: 16.2787
+  type: 'test'
+  ...
+# Subtest: NEW service: create v2 single is authoritative, persisted, reopened, has full history/care snapshot
+ok 13 - NEW service: create v2 single is authoritative, persisted, reopened, has full history/care snapshot
+  ---
+  duration_ms: 17.8431
+  type: 'test'
+  ...
+# Subtest: NEW service: basket reservation stores lines and a frozen quote; config/price/clock changes do not reprice it
+ok 14 - NEW service: basket reservation stores lines and a frozen quote; config/price/clock changes do not reprice it
+  ---
+  duration_ms: 15.5168
+  type: 'test'
+  ...
+# Subtest: NEW service: per-tool lines may differ from basket window; view exposes first tool, window nights, lines
+ok 15 - NEW service: per-tool lines may differ from basket window; view exposes first tool, window nights, lines
+  ---
+  duration_ms: 5.379
+  type: 'test'
+  ...
+# Subtest: NEW service: v2 tool availability checks every line; failed basket is atomic; adjacent half-open allowed
+ok 16 - NEW service: v2 tool availability checks every line; failed basket is atomic; adjacent half-open allowed
+  ---
+  duration_ms: 29.8412
+  type: 'test'
+  ...
+# Subtest: NEW service: overlap-aware borrower limit counts only overlapping open loans, baskets count once, rejected atomically
+ok 17 - NEW service: overlap-aware borrower limit counts only overlapping open loans, baskets count once, rejected atomically
+  ---
+  duration_ms: 27.7263
+  type: 'test'
+  ...
+# Subtest: NEW service: verification, date-window/horizon guards, bad request errors do not mutate
+ok 18 - NEW service: verification, date-window/horizon guards, bad request errors do not mutate
+  ---
+  duration_ms: 20.5104
+  type: 'test'
+  ...
+# Subtest: NEW migration: legacy loans frozen on schema-1→2 first v2 write; seed untouched; corrupt/unknown version still rejected
+ok 19 - NEW migration: legacy loans frozen on schema-1→2 first v2 write; seed untouched; corrupt/unknown version still rejected
+  ---
+  duration_ms: 22.4852
+  type: 'test'
+  ...
+# Subtest: NEW rewards: earn only at checkout exactly once; reopen keeps balance and does not double-credit
+ok 20 - NEW rewards: earn only at checkout exactly once; reopen keeps balance and does not double-credit
+  ---
+  duration_ms: 19.8154
+  type: 'test'
+  ...
+# Subtest: NEW rewards: redeem on create debits balance; insufficient balance errors atomically; over-cap request clamps to 50%; open/return keeps points used
+ok 21 - NEW rewards: redeem on create debits balance; insufficient balance errors atomically; over-cap request clamps to 50%; open/return keeps points used
+  ---
+  duration_ms: 35.0277
+  type: 'test'
+  ...
+# Subtest: NEW rewards: cancelling a reserved v2 booking refunds points exactly once; reopening and re-cancel cannot dupe; no refund for zero-point loans
+ok 22 - NEW rewards: cancelling a reserved v2 booking refunds points exactly once; reopening and re-cancel cannot dupe; no refund for zero-point loans
+  ---
+  duration_ms: 28.6552
+  type: 'test'
+  ...
+# Subtest: NEW rewards: v2 pickup before from is rejected and does not accrue; on/after from succeeds and earns exactly once
+ok 23 - NEW rewards: v2 pickup before from is rejected and does not accrue; on/after from succeeds and earns exactly once
+  ---
+  duration_ms: 12.8247
+  type: 'test'
+  ...
+# Subtest: NEW rewards: checkout of a different window order cannot double-credit; cancelling checked_out rejected; all ledger reloads consistent
+ok 24 - NEW rewards: checkout of a different window order cannot double-credit; cancelling checked_out rejected; all ledger reloads consistent
+  ---
+  duration_ms: 20.3505
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 496.1926

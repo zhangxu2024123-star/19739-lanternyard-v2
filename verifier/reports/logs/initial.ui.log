@@ -1,0 +1,117 @@
+TAP version 13
+# Subtest: UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests
+not ok 1 - UI boot: strict CSP renderer paints in real Chromium with no page errors/network requests
+  ---
+  duration_ms: 1502.6324
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\verifier\\tests\\ui.chromium.test.cjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    missing control #pointsToRedeem
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\ui.chromium.test.cjs:60:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower
+not ok 2 - UI single v2: care per-day and points update live; reserve creates card, persists across reload and rejects unverified borrower
+  ---
+  duration_ms: 15515.9374
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\verifier\\tests\\ui.chromium.test.cjs:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.click: Timeout 15000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#tab-single')[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\ui.chromium.test.cjs:78:13)
+  ...
+# Subtest: UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)
+not ok 3 - UI basket: selecting a second tool, per-tool care, programme and reservations refresh every amount (no stale quote)
+  ---
+  duration_ms: 15415.7338
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\verifier\\tests\\ui.chromium.test.cjs:142:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.click: Timeout 15000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#tab-basket')[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\ui.chromium.test.cjs:146:13)
+  ...
+# Subtest: UI basket reserve, credit/points/ledger and reopening: flow across day change
+not ok 4 - UI basket reserve, credit/points/ledger and reopening: flow across day change
+  ---
+  duration_ms: 15522.9272
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\verifier\\tests\\ui.chromium.test.cjs:179:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.click: Timeout 15000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#tab-basket')[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\ui.chromium.test.cjs:183:13)
+  ...
+# Subtest: UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today
+not ok 5 - UI shelf/ledger: checking out a shelf-blocking hold updates tools that are out today
+  ---
+  duration_ms: 6812.6094
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\verifier\\tests\\ui.chromium.test.cjs:260:1'
+  failureType: 'testCodeFailure'
+  error: 'timed out waiting for [data-testid="quote-total"] to contain "$96.40"; last text: "$88.40"'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    waitText (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\ui.chromium.test.cjs:31:10)
+    async TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\ui.chromium.test.cjs:271:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring
+not ok 6 - UI responsive: 1120x800 desktop and 390x844 DPR2 narrow still expose working controls; preload/main are real Electron wiring
+  ---
+  duration_ms: 15853.7954
+  type: 'test'
+  location: 'C:\\Users\\ZhangXu\\Documents\\deepseek-harness\\default-workspace\\b2_20261228_am\\19739\\verifier\\tests\\ui.chromium.test.cjs:290:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.click: Timeout 15000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#tab-basket')[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\ZhangXu\Documents\deepseek-harness\default-workspace\b2_20261228_am\19739\verifier\tests\ui.chromium.test.cjs:297:13)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71869.8824
